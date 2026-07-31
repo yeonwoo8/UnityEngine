@@ -5,6 +5,10 @@ VisualStudioVersion = 17.5.33424.131
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Editor_Window", "Editor_Window\Editor_Window.vcxproj", "{A449399A-7D8E-4339-A714-D5A94A49C367}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UnityEngine_Window", "UnityEngine_Window\UnityEngine_Window.vcxproj", "{F7AB6C25-5399-4C60-B73A-B0181DA0B5B9}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UnityEngine_SOURCE", "UnityEngine_SOURCE\UnityEngine_SOURCE.vcxitems", "{D43FFF71-1FE6-4DFE-A9B1-1AA4FFAA736C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -21,11 +25,24 @@ Global
 		{A449399A-7D8E-4339-A714-D5A94A49C367}.Release|x64.Build.0 = Release|x64
 		{A449399A-7D8E-4339-A714-D5A94A49C367}.Release|x86.ActiveCfg = Release|Win32
 		{A449399A-7D8E-4339-A714-D5A94A49C367}.Release|x86.Build.0 = Release|Win32
+		{F7AB6C25-5399-4C60-B73A-B0181DA0B5B9}.Debug|x64.ActiveCfg = Debug|x64
+		{F7AB6C25-5399-4C60-B73A-B0181DA0B5B9}.Debug|x64.Build.0 = Debug|x64
+		{F7AB6C25-5399-4C60-B73A-B0181DA0B5B9}.Debug|x86.ActiveCfg = Debug|Win32
+		{F7AB6C25-5399-4C60-B73A-B0181DA0B5B9}.Debug|x86.Build.0 = Debug|Win32
+		{F7AB6C25-5399-4C60-B73A-B0181DA0B5B9}.Release|x64.ActiveCfg = Release|x64
+		{F7AB6C25-5399-4C60-B73A-B0181DA0B5B9}.Release|x64.Build.0 = Release|x64
+		{F7AB6C25-5399-4C60-B73A-B0181DA0B5B9}.Release|x86.ActiveCfg = Release|Win32
+		{F7AB6C25-5399-4C60-B73A-B0181DA0B5B9}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {9355D0B4-86BC-4E68-AE8C-44AD03E53B60}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		UnityEngine_SOURCE\UnityEngine_SOURCE.vcxitems*{a449399a-7d8e-4339-a714-d5a94a49c367}*SharedItemsImports = 4
+		UnityEngine_SOURCE\UnityEngine_SOURCE.vcxitems*{d43fff71-1fe6-4dfe-a9b1-1aa4ffaa736c}*SharedItemsImports = 9
+		UnityEngine_SOURCE\UnityEngine_SOURCE.vcxitems*{f7ab6c25-5399-4c60-b73a-b0181da0b5b9}*SharedItemsImports = 4
 	EndGlobalSection
 EndGlobal
