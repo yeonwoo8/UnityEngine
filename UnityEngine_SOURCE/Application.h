@@ -9,7 +9,7 @@ namespace un
 		Application();
 		~Application();
 
-		void Initialize(HWND hwnd);
+		void Initialize(HWND hwnd, UINT width, UINT height);
 		void Run();
 
 		void Update();
@@ -20,8 +20,20 @@ namespace un
 		HWND mHwnd;
 		HDC mHdc;
 
-		float mSpeed;
-		
+		// 계속해서 버퍼를 바꾸는 것은 비효율적이므로
+		// 뒤에 DC를 띄워서 그것에 덮어씌우는 방식으로 한다.
+		HDC mBackHdc;
+
+		// 이차원 배열 픽셀개수를 의미하는 : [1920][1080]
+		// 하나 하나의 값은 struct { char R, char G, char B } 
+		HBITMAP mBackBitmap;
+
+		// 해상도 관련
+		UINT mWidth;
+		UINT mHeight;
+
+
+
 		//float mX;
 		//float mY;
 		GameObject mPlayer;

@@ -118,12 +118,15 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
 BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 {
    hInst = hInstance; // 인스턴스 핸들을 전역 변수에 저장합니다.
+   
+   const UINT width = 1600;
+   const UINT height = 900;
 
    // szWindowClass를 참조하여 Editor~라는 이름의 정보를 기반으로 윈도우 만들고 핸들 반환
    HWND hWnd = CreateWindowW(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW,
       CW_USEDEFAULT, 0, 1600, 900, nullptr, nullptr, hInstance, nullptr);
 
-   application.Initialize(hWnd);
+   application.Initialize(hWnd, width,height);
 
    // 핸들은 포인터이기 때문에 주소가 넘어간 것이 됨.
 
