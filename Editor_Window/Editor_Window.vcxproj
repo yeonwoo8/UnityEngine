@@ -147,6 +147,11 @@
     <Image Include="Editor_Window.ico" />
     <Image Include="small.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UnityEngine_Window\UnityEngine_Window.vcxproj">
+      <Project>{f7ab6c25-5399-4c60-b73a-b0181da0b5b9}</Project>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

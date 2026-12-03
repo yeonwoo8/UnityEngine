@@ -5,10 +5,14 @@
 #include "Editor_Window.h"
 // 경로 추가
 #include "..\\UnityEngine_SOURCE\Application.h"
+#include "..\\UnityEngine_Window\unLoadScene.h"
 
 //#pragma comment (lib, "..\\x64\\Debug\\UnityEngine_Window.lib")
 
 un::Application application;
+
+ULONG_PTR gpToken;
+Gdiplus::GdiplusStartupInput gpsi;
 
 #define MAX_LOADSTRING 100
 
@@ -28,6 +32,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,  // 프로그램의 인스턴스
                                // 지금은 신경 쓰지 않아도 되는 값
                      _In_ LPWSTR    lpCmdLine, // 명령행으로 입력된 프로그램 인수 (거의 안 씀)
                      _In_ int       nCmdShow) // 프로그램이 실행될 형태, 보통 모양 정보통이 전달된다.
+
 {
     UNREFERENCED_PARAMETER(hPrevInstance);
     UNREFERENCED_PARAMETER(lpCmdLine);
@@ -70,6 +75,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,  // 프로그램의 인스턴스
             application.Run();
         }
     }
+
+    Gdiplus::GdiplusShutdown(gpToken);
 
 
     return (int) msg.wParam;
@@ -138,6 +145,13 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
    // 메모리에 만든 것을 화면에 보여주기
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
+
+
+   // GDI+ 초기화 (이미지 로드 전에 반드시 필요)
+   Gdiplus::GdiplusStartup(&gpToken, &gpsi, NULL);
+
+   // LoadScene 
+   un::LoadScenes();
 
    return TRUE;
 }

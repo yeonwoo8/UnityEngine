@@ -17,6 +17,13 @@ namespace un
 		void Render();
 
 	private:
+		void clearRenderTarget();
+		void copyRenderTarget(HDC source, HDC dest);
+		void adjustWindowRect(HWND hwnd, UINT width, UINT height);
+		void createBuffer(UINT width, UINT height);
+		void initializeEtc();
+
+	private:
 		HWND mHwnd;
 		HDC mHdc;
 
@@ -36,6 +43,11 @@ namespace un
 
 		//float mX;
 		//float mY;
-		GameObject mPlayer;
+		//GameObject mPlayer;
+
+		//std::vector<GameObject*> mGameObjects;
+
+		// 각각의 씬이 오브젝트들을 들고 있으면 된다.!
+		//std::vector<Scene*> mScenes;
 	};
-}
+} 

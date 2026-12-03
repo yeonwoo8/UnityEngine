@@ -1,6 +1,7 @@
 #include "Application.h"
 #include "uInput.h"
 #include "uTime.h"
+#include "uSceneManager.h"
 
 
 namespace un
@@ -46,7 +47,16 @@ namespace un
 		HBITMAP oldBitmap = (HBITMAP)SelectObject(mBackHdc, mBackBitmap);
 		DeleteObject(oldBitmap);
 
-		mPlayer.SetPosition(0, 0);
+		//mPlayer.SetPosition(0, 0);
+
+		//for (size_t i = 0; i < 100; i++)
+		//{
+		//	GameObject* gameObj = new GameObject();
+		//	gameObj->SetPosition(rand() % 1600, rand() % 900);
+		//	mGameObjects.push_back(gameObj);
+		//}
+
+		SceneManager::Initialize();
 
 		Input::Initialize();
 		Time::Initialize();
@@ -62,19 +72,44 @@ namespace un
 		Input::Update();
 		Time::Update();
 
-		mPlayer.Update();
+
+
+		//for (size_t i = 0; i < mGameObjects.size(); i++)
+		//{
+		//	mGameObjects[i]->Update();
+		//}
+
+		//mPlayer.Update();
+
+		SceneManager::Update();
 	}
 	void Application::LateUpdate()
 	{
+
 	}
 	void Application::Render()
 	{
-		Rectangle(mBackHdc, 0, 0 , 1600, 900);
+		clearRenderTarget();
 
 		Time::Render(mBackHdc);
-		mPlayer.Render(mBackHdc);
 
+		//for (size_t i = 0; i < mGameObjects.size(); i++)
+		//{
+		//	mGameObjects[i]->Render(mBackHdc);
+		//}
+		SceneManager::Render(mBackHdc);
+
+		copyRenderTarget(mBackHdc, mHdc);
+
+	}
+	void Application::clearRenderTarget()
+	{
+		// Clear
+		Rectangle(mBackHdc, -1, -1, 1600, 900);
+	}
+	void Application::copyRenderTarget(HDC source, HDC dest)
+	{
 		// BackBuffer에 있는 걸 원본 Buffer에 복사(그려준다)
-		BitBlt(mHdc, 0,0,mWidth, mHeight, mBackHdc, 0, 0, SRCCOPY);
+		BitBlt(dest, 0, 0, mWidth, mHeight, source, 0, 0, SRCCOPY);
 	}
 }

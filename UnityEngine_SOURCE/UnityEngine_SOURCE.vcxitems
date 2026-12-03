@@ -16,14 +16,30 @@
   <ItemGroup>
     <ClInclude Include="$(MSBuildThisFileDirectory)Application.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)CommonInclude.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)uEntity.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)uGameObject.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)uInput.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)unComponent.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)unMath.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)unResources.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)unSpriteRenderer.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)unTransform.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)uScene.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)uSceneManager.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)uTime.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)Application.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)uEntity.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)uGameObject.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)uInput.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)unComponent.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)unMath.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)unResources.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)unSpriteRenderer.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)unTransform.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)uScene.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)uSceneManager.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)uTime.cpp" />
   </ItemGroup>
 </Project>
